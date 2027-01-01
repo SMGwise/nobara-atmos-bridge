@@ -1,7 +1,7 @@
 ![Nobara Atmos Bridge Logo](logo.png)
 
 
-The Bus Optimizer and AI-Monitor were developed to ensure enterprise-grade stability for professional spatial audio deployments. By managing kernel-level priorities, this bridge supports high-density output to hardware like the Audient ORIA and MOTU 16A without compromising signal integrity.
+The bridge reports PipeWire audio dropouts in its status log, and has an optional CPU performance mode that can reduce clicks and pops.
 
 
 
@@ -11,12 +11,19 @@ A lightweight bridge to sync Dolby Atmos workflows with Ableton Live on Linux.
 ## 🚀 Features
 - **Wayland Native**: Optimized for modern Linux display servers.
 - **PipeWire Integration**: Low-latency audio handling.
-- **Easy GUI**: Built with PyQt6 for a smooth user experience.
+- **Portable**: One Rust program. Settings are saved in its own folder, so it can run from any drive.
+- **Output Picker**: Plays to the device you choose. Stereo devices get all 7.1 channels mixed down.
 
 ## 🛠️ How to Run
 1. Clone the repo: `git clone [your-url]`
-2. Install dependencies: `pip install PyQt6`
-3. Run the app: `python main.py`
+2. Install dependencies: `sudo dnf install cargo pipewire-utils pulseaudio-utils wine`
+3. Run the app: `./START_BRIDGE.sh` (the first run builds it)
+4. Optional: add it to your app menu with `./scripts/setup.sh`
+
+To run it from a drive, build it once, then copy this folder (without `target`) to the drive.
+Other PCs need PipeWire and Wine, but not Rust or Python. If the DAW is on the same drive,
+the bridge finds it again when the drive is mounted somewhere else.
+
 A performance-tuned bridge for running **Ableton Live 12** on Nobara Linux. Optimized specifically for the **Heavys H1H** headset and Wayland stability.
 
 ## ⚠️ ZEN MODE NOTICE: Fullscreen Only
@@ -36,9 +43,9 @@ Since the window is locked to the front, use these standard shortcuts to manage 
 * **Path Persistence:** Remembers your `.exe` location after the first setup.
 
 ## Installation
-1. Install dependencies: `sudo dnf install wmctrl pipewire-utils wine`
+1. Install dependencies: `sudo dnf install cargo pipewire-utils pulseaudio-utils wine`
 2. Clone this repo.
-3. Run `python3 main.py`.
+3. Run `./START_BRIDGE.sh`.
 4. Select your Ableton executable and hit **Launch**.
 
 ---
@@ -58,7 +65,7 @@ This Hub is designed to launch Ableton Live 12 on Linux (Nobara/KDE) with optimi
     Install Dependencies:
     Bash
 
-    sudo dnf install wmctrl xdotool wine
+    sudo dnf install cargo pipewire-utils pulseaudio-utils wine
 
     Setup Options: Ensure your Options.txt file (located in your Ableton Preferences folder) includes:
 
@@ -66,7 +73,7 @@ This Hub is designed to launch Ableton Live 12 on Linux (Nobara/KDE) with optimi
 
         -_ForceGdiBackend
 
-    Launch: Run main.py and hit Launch DAW.
+    Launch: Run START_BRIDGE.sh and hit Launch DAW.
 
 🛠 Linux Menu Troubleshooting
 
@@ -101,14 +108,14 @@ This hub is optimized for Nobara/Fedora (KDE Plasma) but works on most Pipewire-
 
     Wine-Staging (recommended for DAW compatibility)
 
-    Python 3.10+
+    Rust (only needed to build)
 
 2. Installing Dependencies
 
 Open your terminal and run the following to install the necessary window management and audio tools:
 Bash
 
-sudo dnf install wmctrl xdotool pipewire-utils python3-pyqt6 wine winetricks
+sudo dnf install cargo pipewire-utils pulseaudio-utils wine winetricks
 
 3. Setting up the Environment
 
@@ -128,8 +135,8 @@ To fix the common "Invisible Menu" and "Skinny Window" bugs in Wine, you must cr
 Clone this repository and run the main script:
 Bash
 
-cd Ghost-Treasure-Studio
-python3 main.py
+cd nobara-atmos-bridge
+./START_BRIDGE.sh
 
 🛡️ Troubleshooting
 

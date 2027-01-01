@@ -1,2 +1,4 @@
 __pycache__/
 .atmos_bridge_path
+/target/
+/atmos-bridge

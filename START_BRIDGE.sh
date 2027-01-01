@@ -1,11 +1,15 @@
 #!/bin/bash
-# Forces the script to move to the project folder first
-cd /home/john/nobara-atmos-bridge
+# Starts the bridge from wherever this folder is, building it the first time.
+set -e
+cd "$(dirname "$(readlink -f "$0")")"
 
-echo "------------------------------------------"
-echo "   NOBARA ATMOS BRIDGE: STARTING UP      "
-echo "------------------------------------------"
+if [ ! -f atmos-bridge ]; then
+    if ! command -v cargo > /dev/null; then
+        echo "atmos-bridge is not built yet. Install Rust first: sudo dnf install cargo"
+        exit 1
+    fi
+    cargo build --release --locked
+    cp target/release/atmos-bridge .
+fi
 
-# Launch the monitor and hub using the full system path
-python3 /home/john/nobara-atmos-bridge/src/bridge_monitor.py &
-python3 /home/john/nobara-atmos-bridge/src/main.py
+exec ./atmos-bridge
