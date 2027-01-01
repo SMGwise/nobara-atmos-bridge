@@ -2,10 +2,10 @@
 Version=1.0
 Type=Application
 Name=Atmos Music Hub
-Comment=7.1 Surround Bridge for FL Studio 20
-Exec=python3 /home/john/nobara-atmos-bridge/src/main.py
-Icon=/home/john/nobara-atmos-bridge/logo.png
-Path=/home/john/nobara-atmos-bridge/
+Comment=7.1 surround bridge for Ableton Live and other DAWs
+Exec=bash "@DIR@/START_BRIDGE.sh"
+Icon=@DIR@/logo.png
+Path=@DIR@
 Terminal=true
 StartupNotify=true
 Categories=AudioVideo;Audio;
